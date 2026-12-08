@@ -13,6 +13,7 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/joho/godotenv"
+    "github.com/gofiber/fiber/v2/middleware/cors"
 )
 
 //Frankfurter API
@@ -51,6 +52,12 @@ func main() {
 	app := fiber.New()
 
 	api := app.Group("/api/v1")
+    
+    app.Use(cors.New(cors.Config{
+    AllowOrigins: "https://marketlens-web-zlot.onrender.com",
+    AllowMethods: "GET,OPTIONS",
+    AllowHeaders: "Origin, Content-Type, Accept",
+}))
 
 	// Health Check
 	api.Get("/health", func(c *fiber.Ctx) error {
