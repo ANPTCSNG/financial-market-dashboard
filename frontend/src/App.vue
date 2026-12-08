@@ -122,7 +122,7 @@ async function loadData() {
     let newLatest = null
 
     if (selected === 'usd-thb') {
-      const response = await fetch(`${API_BASE_URL}${endpoint}`)
+      const response = await fetch(`${API_BASE_URL}/api/v1/exchange/usd-thb`)
       
 
       if (!response.ok) {
