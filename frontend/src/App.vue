@@ -87,7 +87,7 @@ async function loadData() {
 
     const historyUrl = assets[selected].historyUrl
     const historyResponse = await fetch(
-      `${historyUrl}?${params}`
+      `${API_BASE_URL}${historyUrl}?${params}`
     )
 
     if (!historyResponse.ok) {
@@ -122,9 +122,8 @@ async function loadData() {
     let newLatest = null
 
     if (selected === 'usd-thb') {
-      const response = await fetch(
-        '/api/v1/exchange/usd-thb'
-      )
+      const response = await fetch(`${API_BASE_URL}${endpoint}`)
+      
 
       if (!response.ok) {
         throw new Error('Cannot load latest USD/THB rate.')
@@ -256,6 +255,9 @@ onBeforeUnmount(() => {
   chart?.dispose()
   chart = null
 })
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || ""
+).replace(/\/$/, "")
 </script>
 
 <template>
