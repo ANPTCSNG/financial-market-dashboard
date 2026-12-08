@@ -94,4 +94,4 @@ Deployed on Render with working market data APIs and interactive financial chart
 
 Anapat Chansong
 
-GitHub: https://github.com/ANPTCS
+GitHub: https://github.com/ANPTCSNG
