@@ -429,5 +429,11 @@ func main() {
 	})
 
 	log.Println("Server running on port 3001")
-	log.Fatal(app.Listen(":3001"))
+	port := os.Getenv("PORT")
+
+    if port == "" {
+        port = "3001"
+    }
+
+    log.Fatal(app.Listen("0.0.0.0:" + port))
 }
